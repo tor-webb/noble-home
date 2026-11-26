@@ -2,7 +2,7 @@
 
 SITE_URL = "https://tor-webb.github.io/noble-home/"   # change if you use your own domain
 NAME = "Noble Homecare Solutions"
-TAGLINE = "Care Today. Comfort Always."
+TAGLINE = "Care that feels like home"
 EMAIL = "homecaresolutionsnoble@gmail.com"
 CONTACTS = [("Kagure Njagi", "0748404461", "254748404461"),
             ("Pasquelina Wambui", "0795099966", "254795099966")]

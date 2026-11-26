@@ -20,7 +20,7 @@ The form opens WhatsApp or the visitor's email app with the details filled in; t
 Nothing is stored. A backend (Phase 2) would be needed for direct submission, with spam protection and secure storage.
 
 ## Launch checklist
-- [ ] Confirm tagline, logo, service area (site says Nairobi), operating hours and pricing approach
+- [ ] Confirm logo, service area (site says Nairobi), operating hours and pricing approach
 - [ ] Clinical lead reviews all nine service pages, safety advice, FAQs and articles
 - [ ] After review, update article wording, then remove `noindex=True` for articles in `tools/build.py`
 - [ ] Add only genuine testimonials with written permission (`TESTIMONIALS` in `content.py`)
