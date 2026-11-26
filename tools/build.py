@@ -186,7 +186,7 @@ home = f'''<div class="home"><section class="hero">{img("hero", "A caregiver hol
 <div class="wrap"><div class="hero-text"><h1>Professional Homecare in <em>Nairobi, Kenya</em></h1><p class="slogan">{TAGLINE}</p><p class="lead">Compassionate, attentive care, right at your home.</p>
 <div class="row"><a class="btn btn-hot" href="services/index.html">Explore Our Services →</a><a class="btn btn-light" href="contact.html">Book a Home Visit</a></div>
 <button class="install" type="button" hidden>⬇ Install the app</button></div></div></section>
-{reviews}<nav class="tiles wrap" aria-label="Quick menu">{menu_tiles}</nav></div>'''
+{reviews}<nav class="tiles wrap" aria-label="Quick menu"><h2>Where would you like to go?</h2>{menu_tiles}</nav></div>'''
 page("index.html", "Home Care Services in Nairobi", "Care at home in Nairobi: post-surgery, post-delivery, wound, elderly and colostomy care, injections and health checks.", home)
 
 # ---------- Services ----------
