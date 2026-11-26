@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tor-webb.github.io/noble-home/sitemap.xml

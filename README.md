@@ -1,0 +1,37 @@
+# Noble Homecare Solutions website
+
+Static multi-page website. No server or database.
+
+## Publish with GitHub Pages
+Settings → Pages → Source: **Deploy from a branch** → `main`, folder `/ (root)` → Save.
+Address: https://tor-webb.github.io/noble-home/
+
+## Edit content
+1. Edit `tools/content.py` (contacts, services, articles, FAQs, testimonials, WhatsApp Channel link).
+2. Run `pip install pillow` once, then `python3 tools/build.py`.
+3. Commit and push.
+
+The `.html` files are generated, so edit the source, not the pages.
+
+Preview locally: `python3 -m http.server`, then open http://localhost:8000.
+
+## Enquiry form
+The form opens WhatsApp or the visitor's email app with the details filled in; the visitor presses send.
+Nothing is stored. A backend (Phase 2) would be needed for direct submission, with spam protection and secure storage.
+
+## Launch checklist
+- [ ] Confirm tagline, logo, service area (site says Nairobi), operating hours and pricing approach
+- [ ] Clinical lead reviews all nine service pages, safety advice, FAQs and articles
+- [ ] After review, update article wording, then remove `noindex=True` for articles in `tools/build.py`
+- [ ] Add only genuine testimonials with written permission (`TESTIMONIALS` in `content.py`)
+- [ ] Legal review of Privacy Policy and Terms, then remove the draft notices
+- [ ] Check licensing, professional practice and data-protection registration requirements
+- [ ] Replace images with higher-resolution originals (same file names). Current ones are cropped from the concept mockup
+      and must not be presented as real staff or clients
+- [ ] Add WhatsApp Channel and social links
+- [ ] Update `SITE_URL` if using a custom domain
+- [ ] Test every link and the form on a real phone
+
+## Later phases
+Admin dashboard (bookings, content, approved testimonials) with authentication, roles, audit logs and backups.
+No clinical records should be kept in this public site or repository.
