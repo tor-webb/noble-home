@@ -52,9 +52,18 @@ def card_article(a, base=""):
     return f'<a class="card post" data-cat="{e(a[2])}" href="{base}insights/{a[0]}.html">{img(a[3], "", base=base)}<div><span class="tag">{e(a[2])}</span><h3>{e(a[1])}</h3><p>{e(a[4])}</p><span class="more">Read article →</span></div></a>'
 
 
+def stars(n):
+    return f'<p class="stars" role="img" aria-label="Rated {n} out of 5">{"★" * n}{"☆" * (5 - n)}</p>'
+
+
+def review(t, cls=""):
+    initials = "".join(w[0] for w in t["name"].split())
+    return f'<figure class="{cls}">{stars(t["stars"])}<blockquote>“{e(t["text"])}”</blockquote><figcaption><span aria-hidden="true">{e(initials)}</span>{e(t["name"])}</figcaption></figure>'
+
+
 def testimonials():
     if TESTIMONIALS:
-        return '<div class="grid">' + "".join(f'<figure class="quote"><blockquote>{e(t["text"])}</blockquote><figcaption>{e(t["name"])}</figcaption></figure>' for t in TESTIMONIALS) + "</div>"
+        return '<div class="grid">' + "".join(review(t, "quote") for t in TESTIMONIALS) + "</div>"
     msg = "Hello Noble Homecare, I would like to share feedback about my care."
     return f'<div class="note center"><p>Client feedback will appear here once it has been approved for publication.</p><p>Have we cared for you or your family? <a href="{wa(CONTACTS[0][2], msg)}">Share your experience</a>.</p></div>'
 
@@ -169,8 +178,9 @@ tiles = [("services/index.html", "Our Services", "services"), ("how-it-works.htm
 if WHATSAPP_CHANNEL_URL:
     tiles.append((WHATSAPP_CHANNEL_URL, "Our Channel", "channel"))
 menu_tiles = "".join(f'<a class="tile t{n}" href="{e(h)}">{icon(i)}<span>{t}</span></a>' for n, (h, t, i) in enumerate(tiles))
-quotes = "".join(f'<figure><blockquote>“{e(t["text"])}”</blockquote><figcaption>{e(t["name"])}</figcaption></figure>' for t in TESTIMONIALS)
-reviews = f'''<section class="reviews wrap" aria-label="What our clients say"><button type="button" class="rv" data-step="-1" aria-label="Previous review">‹</button>
+quotes = "".join(review(t) for t in TESTIMONIALS)
+reviews = f'''<section class="reviews wrap" aria-labelledby="rv-title"><div class="rv-head"><h2 id="rv-title">What Our Clients Say</h2><p>Compassion, professionalism and care that makes a difference.</p></div>
+<button type="button" class="rv" data-step="-1" aria-label="Previous review">‹</button>
 <div class="rv-list" aria-live="polite">{quotes}</div><button type="button" class="rv" data-step="1" aria-label="Next review">›</button></section>''' if TESTIMONIALS else ""
 home = f'''<div class="home"><section class="hero">{img("hero", "A caregiver holding hands and smiling with an older woman on a sofa", "hero-img", lazy=False)}
 <div class="wrap"><div class="hero-text"><h1>Professional Homecare in <em>Nairobi, Kenya</em></h1><p class="slogan">{TAGLINE}</p><p class="lead">Compassionate, attentive care, right at your home.</p>

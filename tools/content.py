@@ -9,13 +9,14 @@ CONTACTS = [("Kagure Njagi", "0748404461", "254748404461"),
 WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDH2jN8kyyMjGuUWa2y"   # paste the official channel link to switch the button on
 
 # Only add real feedback, with the person's written permission. No photos.
-# Format: {"name": "Full Name or initials", "text": "Their own words."},
+# Format: {"name": "Full Name or initials", "stars": 5, "text": "Their own words."},
 # Confirmed by the business owner on 26 Nov 2026 as approved by the clients for use.
+# "stars" is each client's rating out of 5 (owner instructed 5).
 TESTIMONIALS = [
-    {"name": "Kelvin Mutwiri", "text": "Noble Homecare Solutions took care of my mother after her craniotomy when we needed support at home."},
-    {"name": "James Njuguna", "text": "The team was caring, respectful and attentive. We appreciate their dedication."},
-    {"name": "Grace Mueni", "text": "Finding compassionate homecare support made such a difference."},
-    {"name": "Catherine Njogu", "text": "Their communication and kindness made the experience easier."},
+    {"name": "Kelvin Mutwiri", "stars": 5, "text": "Noble Homecare Solutions took care of my mother after her craniotomy when we needed support at home."},
+    {"name": "James Njuguna", "stars": 5, "text": "The team was caring, respectful and attentive. We appreciate their dedication."},
+    {"name": "Grace Mueni", "stars": 5, "text": "Finding compassionate homecare support made such a difference."},
+    {"name": "Catherine Njogu", "stars": 5, "text": "Their communication and kindness made the experience easier."},
 ]
 
 # slug, title, image, alt, summary, overview, who[], visit[], prepare[], urgent[], faqs[(q,a)]
