@@ -169,11 +169,14 @@ tiles = [("services/index.html", "Our Services", "services"), ("how-it-works.htm
 if WHATSAPP_CHANNEL_URL:
     tiles.append((WHATSAPP_CHANNEL_URL, "Our Channel", "channel"))
 menu_tiles = "".join(f'<a class="tile t{n}" href="{e(h)}">{icon(i)}<span>{t}</span></a>' for n, (h, t, i) in enumerate(tiles))
+quotes = "".join(f'<figure><blockquote>“{e(t["text"])}”</blockquote><figcaption>{e(t["name"])}</figcaption></figure>' for t in TESTIMONIALS)
+reviews = f'''<section class="reviews wrap" aria-label="What our clients say"><button type="button" class="rv" data-step="-1" aria-label="Previous review">‹</button>
+<div class="rv-list" aria-live="polite">{quotes}</div><button type="button" class="rv" data-step="1" aria-label="Next review">›</button></section>''' if TESTIMONIALS else ""
 home = f'''<div class="home"><section class="hero">{img("hero", "A caregiver holding hands and smiling with an older woman on a sofa", "hero-img", lazy=False)}
 <div class="wrap"><div class="hero-text"><h1>Professional Homecare in <em>Nairobi, Kenya</em></h1><p class="slogan">{TAGLINE}</p><p class="lead">Compassionate, attentive care, right at your home.</p>
 <div class="row"><a class="btn btn-hot" href="services/index.html">Explore Our Services →</a><a class="btn btn-light" href="contact.html">Book a Home Visit</a></div>
 <button class="install" type="button" hidden>⬇ Install the app</button></div></div></section>
-<nav class="tiles wrap" aria-label="Quick menu">{menu_tiles}</nav></div>'''
+{reviews}<nav class="tiles wrap" aria-label="Quick menu">{menu_tiles}</nav></div>'''
 page("index.html", "Home Care Services in Nairobi", "Care at home in Nairobi: post-surgery, post-delivery, wound, elderly and colostomy care, injections and health checks.", home)
 
 # ---------- Services ----------

@@ -87,6 +87,15 @@ if (q) {
   filter();
 }
 
+// Home page reviews: one at a time, moved with the arrow buttons
+const slides = [...document.querySelectorAll(".rv-list figure")];
+if (slides.length) {
+  let at = 0;
+  const show = i => { at = (i + slides.length) % slides.length; slides.forEach((f, n) => f.classList.toggle("off", n !== at)); };
+  document.querySelectorAll(".rv").forEach(b => b.addEventListener("click", () => show(at + Number(b.dataset.step))));
+  show(0);
+}
+
 // Contact page on phones: switch between the form and the direct contacts
 const views = document.querySelectorAll("[data-view]");
 if (views.length) {

@@ -10,7 +10,13 @@ WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDH2jN8kyyMjGuUWa2y"  
 
 # Only add real feedback, with the person's written permission. No photos.
 # Format: {"name": "Full Name or initials", "text": "Their own words."},
-TESTIMONIALS = []
+# Confirmed by the business owner on 26 Nov 2026 as approved by the clients for use.
+TESTIMONIALS = [
+    {"name": "Kelvin Mutwiri", "text": "Noble Homecare Solutions took care of my mother after her craniotomy when we needed support at home."},
+    {"name": "James Njuguna", "text": "The team was caring, respectful and attentive. We appreciate their dedication."},
+    {"name": "Grace Mueni", "text": "Finding compassionate homecare support made such a difference."},
+    {"name": "Catherine Njogu", "text": "Their communication and kindness made the experience easier."},
+]
 
 # slug, title, image, alt, summary, overview, who[], visit[], prepare[], urgent[], faqs[(q,a)]
 SERVICES = [

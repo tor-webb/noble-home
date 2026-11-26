@@ -27,7 +27,8 @@ Nothing is stored. A backend (Phase 2) would be needed for direct submission, wi
 - [ ] Confirm logo, service area (site says Nairobi), operating hours and pricing approach
 - [ ] Clinical lead reviews all nine service pages, safety advice, FAQs and articles
 - [ ] After review, update article wording, then remove `noindex=True` for articles in `tools/build.py`
-- [ ] Add only genuine testimonials with written permission (`TESTIMONIALS` in `content.py`)
+- [x] Four client reviews published (owner confirmed approval). Keep a written record of each permission, especially
+      where a review mentions a relative's health
 - [ ] Legal review of Privacy Policy and Terms, then remove the draft notices
 - [ ] Check licensing, professional practice and data-protection registration requirements
 - [ ] Replace images with original photos if available (same file names). Current ones are AI-enhanced crops of the
