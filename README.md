@@ -28,7 +28,7 @@ Nothing is stored. A backend (Phase 2) would be needed for direct submission, wi
 - [ ] Check licensing, professional practice and data-protection registration requirements
 - [ ] Replace images with higher-resolution originals (same file names). Current ones are cropped from the concept mockup
       and must not be presented as real staff or clients
-- [ ] Add WhatsApp Channel and social links
+- [ ] Confirm the WhatsApp Channel name (given as "Elite Homecare Nairobi") and add any social links
 - [ ] Update `SITE_URL` if using a custom domain
 - [ ] Test every link and the form on a real phone
 

@@ -6,7 +6,7 @@ TAGLINE = "Care Today. Comfort Always."
 EMAIL = "homecaresolutionsnoble@gmail.com"
 CONTACTS = [("Kagure Njagi", "0748404461", "254748404461"),
             ("Pasquelina Wambui", "0795099966", "254795099966")]
-WHATSAPP_CHANNEL_URL = ""   # paste the official channel link to switch the button on
+WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDH2jN8kyyMjGuUWa2y"   # paste the official channel link to switch the button on
 
 # Only add real feedback, with the person's written permission. No photos.
 # Format: {"name": "Full Name or initials", "text": "Their own words."},
@@ -14,7 +14,7 @@ TESTIMONIALS = []
 
 # slug, title, image, alt, summary, overview, who[], visit[], prepare[], urgent[], faqs[(q,a)]
 SERVICES = [
- ("post-delivery-care", "Post-Delivery Care", "post-delivery", "Mother holding her sleeping newborn",
+ ("post-delivery-care", "Post-Delivery Care and Support", "post-delivery", "Mother holding her sleeping newborn",
   "Supportive care at home for mother and newborn.",
   "The weeks after birth bring recovery, feeding and many questions. We offer supportive care for mother and baby at home, subject to clinical assessment, our scope of practice and referral where needed.",
   ["Mothers recovering after a vaginal or caesarean birth", "Families who would like support with newborn care routines", "Parents who have been advised to arrange follow-up at home"],
@@ -38,7 +38,7 @@ SERVICES = [
   ["Any dressing instructions or prescriptions", "Details of allergies, including to plasters or antiseptics", "A clean, well-lit place to sit or lie"],
   ["Bleeding that does not stop with firm pressure", "Spreading redness, heat, swelling, pus or a bad smell", "Fever or feeling very unwell", "Skin turning black, or sudden severe pain"],
   [("Should I remove the old dressing first?", "No. Leave it in place unless a clinician has told you otherwise."), ("How often are dressings changed?", "This depends on the wound and the prescribed plan.")]),
- ("blood-pressure-checks", "Blood Pressure Checks", "blood-pressure", "Digital blood pressure monitor and cuff",
+ ("blood-pressure-checks", "Blood Pressure Check", "blood-pressure", "Digital blood pressure monitor and cuff",
   "Measurement, documentation and escalation of concerning readings.",
   "We measure and record blood pressure at home, and help you escalate readings that are concerning to the right clinician.",
   ["People advised by a clinician to monitor blood pressure", "Older adults who find clinic visits difficult", "Families who want a clear record to share with a doctor"],
@@ -70,7 +70,7 @@ SERVICES = [
   ["A current, valid prescription", "The medicine, stored as the pharmacist advised", "Your allergy history and medicine list"],
   ["Swelling of the face, lips or throat, or difficulty breathing", "Widespread rash with dizziness or fainting", "Fever or an injection site that becomes hot, swollen and painful"],
   [("Can you give an injection without a prescription?", "No."), ("Can every injection be given at home?", "No. Some need to be given in a health facility. We will tell you after reviewing the prescription.")]),
- ("blood-sugar-checks", "Blood Sugar Checks", "blood-sugar", "Hand holding a glucose meter with a test strip",
+ ("blood-sugar-checks", "Blood Sugar Check", "blood-sugar", "Hand holding a glucose meter with a test strip",
   "Glucose monitoring, recording and escalation.",
   "We check and record blood sugar at home and help escalate readings in line with clinical guidance.",
   ["People with diabetes who have been advised to monitor", "Older adults needing help with testing", "Families wanting a clear record for clinic visits"],
