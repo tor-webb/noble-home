@@ -170,7 +170,7 @@ if WHATSAPP_CHANNEL_URL:
     tiles.append((WHATSAPP_CHANNEL_URL, "Our Channel", "channel"))
 menu_tiles = "".join(f'<a class="tile t{n}" href="{e(h)}">{icon(i)}<span>{t}</span></a>' for n, (h, t, i) in enumerate(tiles))
 home = f'''<div class="home"><section class="hero">{img("hero", "A caregiver holding hands and smiling with an older woman on a sofa", "hero-img", lazy=False)}
-<div class="wrap"><div class="hero-text"><p class="pill">{TAGLINE}</p><h1>Professional Homecare in <em>Nairobi, Kenya</em></h1><p class="lead">Compassionate, attentive care, right at your home.</p>
+<div class="wrap"><div class="hero-text"><h1>Professional Homecare in <em>Nairobi, Kenya</em></h1><p class="slogan">{TAGLINE}</p><p class="lead">Compassionate, attentive care, right at your home.</p>
 <div class="row"><a class="btn btn-hot" href="services/index.html">Explore Our Services →</a><a class="btn btn-light" href="contact.html">Book a Home Visit</a></div>
 <button class="install" type="button" hidden>⬇ Install the app</button></div></div></section>
 <nav class="tiles wrap" aria-label="Quick menu">{menu_tiles}</nav></div>'''

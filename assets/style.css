@@ -52,8 +52,8 @@ nav ul{list-style:none;margin:0;padding:0}
 .hero .wrap{position:relative;display:flex;align-items:center;padding:24px 0}
 .hero-text{width:44%}
 .hero h1{color:#fff;font-size:clamp(1.7rem,3.4vw,2.8rem)}.hero h1 em{font-style:normal;color:#7FF0DF}
-.pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:30px;padding:4px 14px;font-weight:700;font-size:.85rem;margin:0 0 12px}
-.hero .lead{color:#fff;font-weight:600;margin:0 0 18px}
+.slogan{color:#FFD27A;font-weight:800;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.25;margin:0 0 6px}
+.hero .lead{color:#fff;font-weight:600;font-size:1.02rem;margin:0 0 18px}
 .install{margin-top:14px;background:none;border:1px dashed #fff9;color:#fff;border-radius:30px;padding:7px 14px;font:700 .82rem Manrope,system-ui,sans-serif;cursor:pointer}
 .tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:10px 6px;border-radius:18px;color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:.82rem;line-height:1.25;box-shadow:0 8px 18px #0b2a4a22;transition:transform .15s}
@@ -152,7 +152,7 @@ footer a{color:#fff}footer .wrap{display:flex;flex-wrap:wrap;justify-content:spa
  .hero{flex-direction:column;min-height:0;flex:none}
  .hero-img{position:static;width:100%;height:clamp(90px,19dvh,230px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
  .hero .wrap{padding:0 0 14px}.hero-text{width:100%;text-align:center}.hero .row{justify-content:center;flex-wrap:nowrap}
- .hero h1{font-size:1.4rem;margin-bottom:6px}.pill{margin-bottom:6px;font-size:.76rem}.hero .lead{font-size:.88rem;margin-bottom:10px}
+ .hero h1{font-size:1.4rem;margin-bottom:6px}.slogan{font-size:1.15rem;margin-bottom:3px}.hero .lead{font-size:.88rem;margin-bottom:10px}
  .hero .btn{padding:9px 12px;font-size:.8rem}.install{margin-top:8px}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:auto}
  .tile{min-height:clamp(66px,10dvh,100px);gap:4px;font-size:.74rem;border-radius:14px}.tile svg{width:26px;height:26px}
