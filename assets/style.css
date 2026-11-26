@@ -120,7 +120,14 @@ footer a{color:#fff}footer .wrap{display:flex;flex-wrap:wrap;justify-content:spa
  .stile span{position:static;background:none;color:var(--navy);align-self:center;padding:10px 14px}
 }
 
-@media (max-width:1240px){
+@media (min-width:1001px) and (max-width:1240px){
+ .wrap{width:calc(100% - 32px)}.narrow{width:min(780px,100% - 32px)}
+ .brand img{width:44px}.brand b{font-size:.84rem}.brand i{font-size:.63rem}
+ #nav li a{font-size:.77rem;padding:7px 7px}#nav ul{gap:0}
+ header .wrap{gap:6px}
+}
+@media (min-width:761px) and (max-width:1240px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.tile{min-height:78px;gap:5px}.tile svg{width:28px;height:28px}}
+@media (max-width:1000px){
  .menu{display:flex}
  .js #nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:14px 16px;box-shadow:0 18px 30px #0b2a4a33;max-height:75vh;overflow:auto}
  .js #nav.open{display:block}
@@ -128,7 +135,6 @@ footer a{color:#fff}footer .wrap{display:flex;flex-wrap:wrap;justify-content:spa
  #nav li a{flex-direction:column;justify-content:center;background:var(--mint);border-radius:16px;padding:14px 4px;white-space:normal;text-align:center}
  #nav li a svg{display:block;width:28px;height:28px}
  .navnote{display:block;text-align:center;font-size:.82rem;margin:14px 0 0}
- .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
  html:not(.js) .menu{display:none}html:not(.js) header{position:static}html:not(.js) header .wrap,html:not(.js) #nav ul{display:flex;flex-wrap:wrap}
 }
 /* Phones: app layout with bottom bar */

@@ -1,4 +1,5 @@
 """Generates the static site into the repository root. Usage: python3 tools/build.py"""
+from hashlib import md5
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
@@ -6,6 +7,7 @@ from PIL import Image
 from content import *
 
 ROOT = Path(__file__).resolve().parent.parent
+VERSION = md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 pages = []
 
 
@@ -77,7 +79,7 @@ ICONS = {
 
 
 def icon(name):
-    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+    return f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 NAV_ICONS = ["home", "services", "about", "steps", "insights", "quote", "faq", "book"]
@@ -116,7 +118,7 @@ def page(path, title, desc, body, noindex=False, root_relative=False):
 <link rel="apple-touch-icon" href="{base}assets/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={VERSION}">
 </head>
 <body class="{"is-home" if is_home else "inner"}">
 <a class="skip" href="#main">Skip to content</a>
@@ -129,7 +131,7 @@ def page(path, title, desc, body, noindex=False, root_relative=False):
 </main>
 <footer><div class="wrap"><span>© 2026 {NAME}</span><span>{legal}</span><span>Not an emergency service. {emergency}</span></div></footer>
 <div class="tabbar">{tabbar}<button class="menu" aria-expanded="false" aria-controls="nav">{icon("menu")}<span>Menu</span></button></div>
-<script src="{base}assets/site.js" defer></script>
+<script src="{base}assets/site.js?v={VERSION}" defer></script>
 </body>
 </html>
 '''
