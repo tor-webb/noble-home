@@ -18,7 +18,8 @@ def wa(number, msg="Hello Noble Homecare, I would like to ask about your service
 def img(name, alt, cls="", lazy=True, base=""):
     w, h = Image.open(ROOT / "assets/img" / f"{name}.webp").size
     extra = ' loading="lazy"' if lazy else ' fetchpriority="high"'
-    return f'<img src="{base}assets/img/{name}.webp" alt="{e(alt)}" width="{w}" height="{h}" class="{cls}"{extra}>'
+    stamp = md5((ROOT / "assets/img" / f"{name}.webp").read_bytes()).hexdigest()[:8]
+    return f'<img src="{base}assets/img/{name}.webp?v={stamp}" alt="{e(alt)}" width="{w}" height="{h}" class="{cls}"{extra}>'
 
 
 def ul(items, cls=""):
@@ -105,7 +106,7 @@ def page(path, title, desc, body, noindex=False, root_relative=False):
         ("index.html", "Home", "home"), ("services/index.html", "Services", "services"), ("contact.html", "Book", "book"), ("insights/index.html", "Insights", "insights")])
     top = " | ".join(f'<a href="{wa(n)}">{num} – {e(p)}</a>' for p, num, n in CONTACTS)
     url = SITE_URL + ("" if path == "index.html" else path.removesuffix("index.html"))
-    brand = f'<a class="brand" href="{base}index.html"><img src="{base}assets/img/logo.png" alt="" width="64" height="52"><span><b>Noble</b><b>Homecare Solutions</b><i>{TAGLINE}</i></span></a>'
+    brand = f'<a class="brand" href="{base}index.html"><img src="{base}assets/img/logo.svg" alt="" width="64" height="52"><span><b>Noble</b><b>Homecare Solutions</b><i>{TAGLINE}</i></span></a>'
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     channel_link = f' · <a href="{e(WHATSAPP_CHANNEL_URL)}">WhatsApp Channel</a>' if WHATSAPP_CHANNEL_URL else ""
     legal = f'<a href="{base}privacy.html">Privacy</a> · <a href="{base}terms.html">Terms</a>{channel_link}'
