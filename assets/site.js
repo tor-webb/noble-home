@@ -1,10 +1,24 @@
 document.documentElement.classList.add("js");
 
-const menu = document.querySelector(".menu"), nav = document.getElementById("nav");
-menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.focus(); }
+const nav = document.getElementById("nav"), menus = document.querySelectorAll(".menu");
+const setMenu = open => {
+  nav.classList.toggle("open", open);
+  menus.forEach(m => m.setAttribute("aria-expanded", open));
+};
+menus.forEach(m => m.addEventListener("click", () => setMenu(!nav.classList.contains("open"))));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+// Installable app: offline support and an install button where the browser offers it
+if ("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js", document.currentScript.src)).catch(() => {});
+const install = document.querySelector(".install");
+let prompt_;
+addEventListener("beforeinstallprompt", e => {
+  if (!install) return;
+  e.preventDefault();
+  prompt_ = e;
+  install.hidden = false;
 });
+install?.addEventListener("click", () => { prompt_.prompt(); install.hidden = true; });
 
 // Click-through panels with Back / Next
 document.querySelectorAll(".pager").forEach(pager => {
@@ -36,6 +50,14 @@ document.querySelectorAll(".pager").forEach(pager => {
   if (panels.length > 1) { pager.prepend(tabs); bar.append(back, count, next); }
   else if (pager.dataset.next) bar.append(next);
   pager.append(bar);
+  let x = null, y = 0;
+  pager.addEventListener("touchstart", e => { x = e.target.closest("input,select,textarea,.tabs") ? null : e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  pager.addEventListener("touchend", e => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    const to = at + (dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy) && panels[to]) show(to);
+  });
   show(0);
 });
 
@@ -62,6 +84,19 @@ if (q) {
   q.addEventListener("input", reset);
   cat.addEventListener("change", reset);
   filter();
+}
+
+// Contact page on phones: switch between the form and the direct contacts
+const views = document.querySelectorAll("[data-view]");
+if (views.length) {
+  const view = v => {
+    document.body.classList.toggle("view-wa", v === "wa");
+    views.forEach(b => b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false"));
+  };
+  views.forEach(b => b.addEventListener("click", () => view(b.dataset.view)));
+  const fromHash = () => view(location.hash === "#whatsapp" ? "wa" : "form");
+  addEventListener("hashchange", fromHash);
+  fromHash();
 }
 
 // Enquiry form: builds a message the visitor sends from their own app. Nothing is stored or posted.

@@ -6,6 +6,10 @@ Static multi-page website. No server or database.
 Settings → Pages → Source: **Deploy from a branch** → `main`, folder `/ (root)` → Save.
 Address: https://tor-webb.github.io/noble-home/
 
+## Use it as a phone app
+Open the live site on a phone. Android (Chrome): tap **Install the app** or the menu's *Add to Home screen*.
+iPhone (Safari): Share → *Add to Home Screen*. This is a web app, not a Play Store or App Store app.
+
 ## Edit content
 1. Edit `tools/content.py` (contacts, services, articles, FAQs, testimonials, WhatsApp Channel link).
 2. Run `pip install pillow` once, then `python3 tools/build.py`.
