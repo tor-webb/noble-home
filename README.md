@@ -26,8 +26,8 @@ Nothing is stored. A backend (Phase 2) would be needed for direct submission, wi
 - [ ] Add only genuine testimonials with written permission (`TESTIMONIALS` in `content.py`)
 - [ ] Legal review of Privacy Policy and Terms, then remove the draft notices
 - [ ] Check licensing, professional practice and data-protection registration requirements
-- [ ] Replace images with higher-resolution originals (same file names). Current ones are cropped from the concept mockup
-      and must not be presented as real staff or clients
+- [ ] Replace images with original photos if available (same file names). Current ones are AI-enhanced crops of the
+      concept mockup and must not be presented as real staff or clients
 - [ ] Confirm the WhatsApp Channel name (given as "Elite Homecare Nairobi") and add any social links
 - [ ] Update `SITE_URL` if using a custom domain
 - [ ] Test every link and the form on a real phone
