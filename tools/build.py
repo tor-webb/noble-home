@@ -1,6 +1,7 @@
 """Generates the static site into the repository root. Usage: python3 tools/build.py"""
 from hashlib import md5
 from html import escape as e
+import json
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
@@ -96,6 +97,32 @@ def icon(name):
 NAV_ICONS = ["home", "services", "about", "steps", "insights", "quote", "faq", "book"]
 
 
+def business_data(path, url):
+    """Schema.org details for search engines. Only facts shown on the site: no address, hours, prices or ratings."""
+    ident = SITE_URL + "#business"
+    area = {"@type": "City", "name": "Nairobi", "containedInPlace": {"@type": "Country", "name": "Kenya"}}
+    business = {"@type": "LocalBusiness", "@id": ident, "name": NAME, "url": SITE_URL, "slogan": TAGLINE,
+                "description": "Home care services in Nairobi, Kenya.", "email": EMAIL,
+                "telephone": ["+" + n for _, _, n in CONTACTS], "areaServed": area,
+                "logo": SITE_URL + "assets/img/icon-512.png", "image": SITE_URL + "assets/img/hero.webp",
+                "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "name": p,
+                                  "telephone": "+" + n} for p, _, n in CONTACTS]}
+    service = lambda s: {"@type": "Service", "name": s[1], "description": s[4], "url": f"{SITE_URL}services/{s[0]}.html"}
+    if path in ("index.html", "contact.html", "about.html", "services/index.html"):
+        business["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Home care services",
+                                       "itemListElement": [{"@type": "Offer", "itemOffered": service(s)} for s in SERVICES]}
+        data = business
+    else:
+        match = [s for s in SERVICES if path == f"services/{s[0]}.html"]
+        if not match:
+            return ""
+        data = {**service(match[0]), "areaServed": area,
+                "provider": {"@type": "LocalBusiness", "@id": ident, "name": NAME, "url": SITE_URL,
+                             "telephone": "+" + CONTACTS[0][2], "image": business["image"], "areaServed": area}}
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
 def page(path, title, desc, body, noindex=False, root_relative=False):
     is_home = path == "index.html"
     depth = path.count("/")
@@ -123,6 +150,10 @@ def page(path, title, desc, body, noindex=False, root_relative=False):
 <meta property="og:title" content="{e(title)} | {NAME}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE_URL}assets/img/hero.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:url" content="{url}">
+{business_data(path, url)}
 <meta name="theme-color" content="#0B2A4A">
 <link rel="manifest" href="{base}manifest.webmanifest">
 <link rel="icon" href="{base}assets/img/icon-192.png">
