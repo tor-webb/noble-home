@@ -1,8 +1,11 @@
 # Replacing the photos
 
-`blood-pressure`, `wound-care`, `elderly-care`, `ng-feeding` and `art-bp` were supplied by the owner, then cropped to
+`blood-pressure`, `wound-care`, `elderly-care`, `ng-feeding`, `art-bp`, `injections`, `blood-sugar`, `post-surgery`
+and `post-delivery` were supplied by the owner, then cropped to
 16:9 and AI-enhanced to 1920 x 1080. **Confirm you have the right to use each one**, and do not present the people as your
 staff or clients. The `ng-feeding` original was very small, so a larger one would still look better.
+`post-delivery` shows an identifiable mother and newborn: keep written consent from the mother and the caregiver,
+and remove the photo if consent is not given or is withdrawn.
 The other photos are enlarged crops of the concept mockup and can look smooth or painted close up.
 To use real photos instead, supply full-size images: **landscape, at least 1920 × 1080**.
 

@@ -21,7 +21,7 @@ TESTIMONIALS = [
 
 # slug, title, image, alt, summary, overview, who[], visit[], prepare[], urgent[], faqs[(q,a)]
 SERVICES = [
- ("post-delivery-care", "Post-Delivery Care and Support", "post-delivery", "Mother holding her sleeping newborn",
+ ("post-delivery-care", "Post-Delivery Care and Support", "post-delivery", "Caregiver with a mother holding her newborn",
   "Supportive care at home for mother and newborn.",
   "The weeks after birth bring recovery, feeding and many questions. We offer supportive care for mother and baby at home, subject to clinical assessment, our scope of practice and referral where needed.",
   ["Mothers recovering after a vaginal or caesarean birth", "Families who would like support with newborn care routines", "Parents who have been advised to arrange follow-up at home"],
@@ -29,7 +29,7 @@ SERVICES = [
   ["Discharge summary and clinic cards for mother and baby", "A list of prescribed medicines", "Your questions, written down"],
   ["Heavy bleeding, severe headache, vision changes, chest pain, difficulty breathing or fits in the mother", "Fever, or a wound that is red, hot or leaking", "A baby who is feeding poorly, very sleepy or hard to wake, breathing with difficulty, unusually hot or cold, or turning yellow or blue", "Thoughts of harming yourself or the baby"],
   [("Does this replace postnatal clinic visits?", "No. Please keep all scheduled postnatal and immunisation appointments."), ("When can support start?", "Contact us before or after discharge and we will discuss what is possible.")]),
- ("post-surgery-care", "Post-Surgery Care", "post-surgery", "Surgical professional in scrubs and a mask",
+ ("post-surgery-care", "Post-Surgery Care", "post-surgery", "Nurse helping an older woman stand up from a sofa",
   "Recovery support, monitoring and care coordination at home.",
   "After an operation, recovery continues at home. We support recovery, monitoring and care coordination in line with the plan given by your treating doctor.",
   ["People recently discharged after surgery", "Patients who need help following their discharge instructions", "Families who want support caring for someone who is recovering"],
@@ -69,7 +69,7 @@ SERVICES = [
   ["Your usual stoma supplies", "Discharge notes and any stoma instructions", "A private, clean space"],
   ["Stoma turning dark, purple or black", "Severe abdominal pain, swelling or repeated vomiting", "No output with pain or bloating", "Heavy or persistent bleeding"],
   [("Do you supply stoma bags?", "Please ask us. Do not run out while waiting; keep your usual supplier."), ("Can you teach my family?", "Yes, education is part of the support, with your consent.")]),
- ("injection-administration", "Administration of Prescribed Injections", "injections", "Gloved hand holding a syringe",
+ ("injection-administration", "Administration of Prescribed Injections", "injections", "Gloved hands securing an IV line on a patient's arm",
   "Prescribed injections given at home by qualified personnel.",
   "Injections are given only against a valid prescription, by appropriately qualified personnel working within their scope.",
   ["Patients prescribed a course of injections", "People who find repeat clinic visits difficult"],
@@ -77,7 +77,7 @@ SERVICES = [
   ["A current, valid prescription", "The medicine, stored as the pharmacist advised", "Your allergy history and medicine list"],
   ["Swelling of the face, lips or throat, or difficulty breathing", "Widespread rash with dizziness or fainting", "Fever or an injection site that becomes hot, swollen and painful"],
   [("Can you give an injection without a prescription?", "No."), ("Can every injection be given at home?", "No. Some need to be given in a health facility. We will tell you after reviewing the prescription.")]),
- ("blood-sugar-checks", "Blood Sugar Check", "blood-sugar", "Hand holding a glucose meter with a test strip",
+ ("blood-sugar-checks", "Blood Sugar Check", "blood-sugar", "Glucose meter and test strip showing a reading",
   "Glucose monitoring, recording and escalation.",
   "We check and record blood sugar at home and help escalate readings in line with clinical guidance.",
   ["People with diabetes who have been advised to monitor", "Older adults needing help with testing", "Families wanting a clear record for clinic visits"],
