@@ -13,6 +13,20 @@ VERSION = md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js
 pages = []
 
 
+# The "Ask us" helper: site facts plus tools/chat.js, written to assets/chat.js
+CHAT_WORDS = {"post-delivery-care": r"deliver|birth|postpartum|newborn|baby|new (mother|mum|mom)|matern|breastfe|c-?section",
+              "post-surgery-care": r"surg|operation|discharg", "wound-care-and-dressing": r"wound|dressing|ulcer|bed ?sore",
+              "blood-pressure-checks": r"pressure|hypertens|\bbp\b", "elderly-care-and-home-support": r"elder|\bold(er)?\b|\baged\b|senior|parent|grand",
+              "colostomy-care": r"colostom|stoma", "injection-administration": r"inject|\biv\b|drip|jab",
+              "blood-sugar-checks": r"sugar|glucose|diabet", "nasogastric-tube-feeding": r"nasogastric|\bng\b|tube|feeding"}
+chat_data = {"email": EMAIL, "faqs": FAQS,
+             "contacts": [{"name": p, "phone": n, "intl": i} for p, n, i in CONTACTS],
+             "services": [{"name": s[1], "summary": s[4], "url": f"services/{s[0]}.html", "match": CHAT_WORDS[s[0]]} for s in SERVICES]}
+chat_js = f"const DATA = {json.dumps(chat_data, ensure_ascii=False)};\n" + (ROOT / "tools/chat.js").read_text(encoding="utf-8")
+(ROOT / "assets/chat.js").write_text(chat_js, encoding="utf-8")
+CHAT_VERSION = md5(chat_js.encode()).hexdigest()[:8]
+
+
 def wa(number, msg="Hello Noble Homecare, I would like to ask about your services."):
     return f"https://wa.me/{number}?text={quote(msg)}"
 
@@ -174,6 +188,7 @@ def page(path, title, desc, body, noindex=False, root_relative=False):
 <footer><div class="wrap"><span>© 2026 {NAME}</span><span>{legal}</span><span>Not an emergency service. {emergency}</span></div></footer>
 <div class="tabbar">{tabbar}<button class="menu" aria-expanded="false" aria-controls="nav">{icon("menu")}<span>Menu</span></button></div>
 <script src="{base}assets/site.js?v={VERSION}" defer></script>
+<script src="{base}assets/chat.js?v={CHAT_VERSION}" defer></script>
 </body>
 </html>
 '''

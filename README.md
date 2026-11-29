@@ -25,6 +25,10 @@ The `.html` files are generated, so edit the source, not the pages.
 
 Preview locally: `python3 -m http.server`, then open http://localhost:8000.
 
+## "Ask us" helper
+Automatic answers built from `tools/content.py` by keyword matching in `tools/chat.js`. It is not generative AI, runs in
+the visitor's browser and stores nothing. Edit the FAQs or services and rebuild to change its answers.
+
 ## Enquiry form
 The form opens WhatsApp or the visitor's email app with the details filled in; the visitor presses send.
 Nothing is stored. A backend (Phase 2) would be needed for direct submission, with spam protection and secure storage.
