@@ -1,0 +1,72 @@
+media:
+  input: uploads
+  output: uploads
+  categories:
+  - image
+content:
+- name: articles
+  label: Health Insights articles
+  type: collection
+  path: content/articles
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    - category
+    - date
+    - published
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: category
+    label: Category
+    type: select
+    required: true
+    options:
+      values:
+      - Blood pressure monitoring
+      - Diabetes monitoring
+      - General
+      - Older-adult wellbeing
+      - Post-operative recovery
+      - Postpartum and newborn
+      - Wound-care education
+  - name: date
+    label: Date
+    type: date
+    required: true
+  - name: summary
+    label: Short summary (one sentence)
+    type: text
+    required: true
+  - name: upload
+    label: Your own photo (optional)
+    type: image
+  - name: picture
+    label: Or choose a ready-made picture
+    type: select
+    options:
+      values:
+      - art-bp
+      - art-elderly
+      - post-delivery
+      - post-surgery
+      - wound-care
+      - blood-pressure
+      - elderly-care
+      - colostomy
+      - injections
+      - blood-sugar
+      - ng-feeding
+  - name: published
+    label: Published (switch off to keep as a draft)
+    type: boolean
+    default: false
+  - name: reviewed_by
+    label: Clinically reviewed by (name and qualification; leave empty if not reviewed)
+    type: string
+  - name: body
+    label: Article (use Heading 2 to start each new screen)
+    type: rich-text

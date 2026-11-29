@@ -95,40 +95,7 @@ SERVICES = [
   [("Can a family member replace the tube?", "No. A tube should only be placed or replaced by trained clinical personnel."), ("Do you create the feeding plan?", "No. It comes from your treating clinician or nutritionist.")]),
 ]
 
-# slug, title, category, image, summary, [(heading, [paragraph or list])]
-ARTICLES = [
- ("preparing-home-for-surgery-recovery", "Preparing the Home for Recovery After Surgery", "Post-operative recovery", "post-surgery",
-  "Simple changes that can make the first days at home safer.",
-  [("Before discharge", ["Ask your care team what you may and may not do, how to look after the wound, which medicines to take and when to return."]),
-   ("Set up the space", [["Keep often-used items within easy reach", "Remove loose rugs and cables", "Have good lighting between bed and toilet", "Arrange who will help with meals and errands"]]),
-   ("Know when to call", ["Seek urgent care for heavy bleeding, difficulty breathing, chest pain, fainting or rapidly worsening pain."])]),
- ("recording-blood-pressure-at-home", "What to Record When Monitoring Blood Pressure at Home", "Blood pressure monitoring", "art-bp",
-  "A clear record helps your clinician see the pattern.",
-  [("Measure the same way each time", ["Rest quietly for a few minutes, sit with your back supported and feet flat, and keep your arm supported at heart level. Use a cuff that fits."]),
-   ("Write down", [["Date and time", "Both numbers and the pulse", "Which arm you used", "Symptoms, if any", "Whether you had taken your medicine"]]),
-   ("Share it", ["Take the record to appointments. Ask your clinician which readings should prompt a call. Do not change medicines on your own."])]),
- ("supporting-older-adult-at-home", "Supporting an Older Adult at Home", "Older-adult wellbeing", "art-elderly",
-  "Dignity, safety and connection in everyday care.",
-  [("Start with their wishes", ["Ask how they like things done, and let them do what they safely can."]),
-   ("Reduce fall risks", [["Clear walkways", "Light stairs and passages", "Check footwear", "Keep a phone within reach"]]),
-   ("Look after the caregiver too", ["Share tasks where possible and take breaks. Report sudden changes in behaviour, appetite or mobility to a clinician."])]),
- ("understanding-wound-care-follow-up", "Understanding Wound-care Follow-up", "Wound-care education", "wound-care",
-  "Why follow-up matters and which changes to report.",
-  [("Why follow-up matters", ["Wounds change as they heal. Regular review helps problems get noticed early."]),
-   ("Between visits", [["Keep the dressing clean and dry", "Wash hands before touching near the wound", "Avoid applying home remedies or creams unless advised"]]),
-   ("Report promptly", ["Spreading redness, warmth, swelling, pus, a bad smell, fever or increasing pain need medical review."])]),
- ("postpartum-support-urgent-help", "Postpartum Support and When to Seek Urgent Help", "Postpartum and newborn", "post-delivery",
-  "Everyday support, and the warning signs that cannot wait.",
-  [("Everyday support", ["Rest, food, fluids, help at home and someone to talk to all matter. Keep postnatal and immunisation appointments."]),
-   ("Urgent signs in the mother", [["Heavy bleeding", "Severe headache or vision changes", "Chest pain or difficulty breathing", "Fits, fever, or thoughts of self-harm"]]),
-   ("Urgent signs in the baby", [["Poor feeding or very hard to wake", "Difficult breathing", "Unusually hot or cold", "Yellow or blue colour"]])]),
- ("blood-sugar-monitoring-caregivers", "Blood Sugar Monitoring: A Guide for Caregivers", "Diabetes monitoring", "blood-sugar",
-  "Helping a loved one test and keep a useful record.",
-  [("Before testing", ["Wash and dry hands, check strip expiry dates and use a new lancet each time."]),
-   ("Record", [["Date and time", "Reading", "Whether before or after a meal", "How the person feels"]]),
-   ("Stay safe", ["Dispose of lancets in a puncture-proof container. Ask the clinician for target ranges and what to do if readings fall outside them."])]),
-]
-ARTICLE_DATE = "26 November 2026"
+# Articles live in content/articles/*.md (edited through Pages CMS, see ADMIN.md).
 
 FAQS = [
  ("How do I book a visit?", "Send an enquiry from the Book a Visit page, or message either of our WhatsApp contacts. We will discuss your needs before confirming anything."),

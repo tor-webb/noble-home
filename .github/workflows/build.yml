@@ -1,0 +1,38 @@
+# Rebuilds the web pages whenever an article or other source file changes.
+name: Build site
+on:
+  push:
+    branches: [main]
+    paths: ["content/**", "uploads/**", "tools/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - run: python tools/build.py
+      - name: Save and publish the rebuilt pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Rebuild site"
+          git pull --rebase
+          git push
+          # pushes made by a workflow do not publish by themselves, so ask GitHub Pages to rebuild
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

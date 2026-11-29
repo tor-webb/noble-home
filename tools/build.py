@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
 from content import *
+from articles import load
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
@@ -50,7 +51,7 @@ def card_service(s, base=""):
 
 
 def card_article(a, base=""):
-    return f'<a class="card post" data-cat="{e(a[2])}" href="{base}insights/{a[0]}.html">{img(a[3], "", base=base)}<div><span class="tag">{e(a[2])}</span><h3>{e(a[1])}</h3><p>{e(a[4])}</p><span class="more">Read article →</span></div></a>'
+    return f'<a class="card post" data-cat="{e(a["category"])}" href="{base}insights/{a["slug"]}.html">{img(a["image"], "", base=base)}<div><span class="tag">{e(a["category"])}</span><h3>{e(a["title"])}</h3><p>{e(a["summary"])}</p><span class="more">Read article →</span></div></a>'
 
 
 def stars(n):
@@ -247,20 +248,23 @@ page("faqs.html", "Frequently Asked Questions", "Booking, areas, visits, payment
          ("Privacy and emergencies", faq_list(FAQS[7:9]))], ("contact.html", "Contact"), narrow=True))
 
 # ---------- Insights ----------
-cats = sorted({a[2] for a in ARTICLES})
+ARTICLES = load()
+for old in (ROOT / "insights").glob("*.html"):   # unpublished or deleted articles disappear
+    old.unlink()
+cats = sorted({a["category"] for a in ARTICLES})
 filters = '<div class="filters"><label>Search articles <input type="search" id="q"></label><label>Category <select id="cat"><option value="">All categories</option>' + "".join(f"<option>{e(c)}</option>" for c in cats) + '</select></label></div><p id="none" hidden role="status">No articles match your search.</p>'
 page("insights/index.html", "Health Insights", "Practical home care guidance for patients and families.",
      head("Health Insights", "Practical guidance for patients and caregivers. General education, not individual medical advice.")
      + sec(filters + '<div class="grid three paged">' + "".join(card_article(a, "{B}") for a in ARTICLES).replace("{B}assets", "../assets") + '</div><div class="pages" hidden></div><p class="center"><a href="../testimonials.html">Next page: Testimonials →</a></p>'))
 
 for n, a in enumerate(ARTICLES):
-    slug, title, cat, image, summary, parts = a
-    nxt = (f"{ARTICLES[n + 1][0]}.html", ARTICLES[n + 1][1]) if n + 1 < len(ARTICLES) else ("../testimonials.html", "Testimonials")
-    panels = [(h, side(image, "", "".join(ul(x) if isinstance(x, list) else f"<p>{e(x)}</p>" for x in c), base="../")) for h, c in parts]
-    body = head(title, summary, '<p class="crumb"><a href="{B}insights/index.html">← Health Insights</a> / ' + e(cat) + "</p>") + pager(panels, nxt) + sec(
-        f'<p class="small">{NAME} draft · {ARTICLE_DATE} · Clinical review: pending. General education, not a substitute for individual clinical advice. In an emergency call 999 or 112.</p>')
-    # drafts stay out of search engines until a clinician has reviewed them
-    page(f"insights/{slug}.html", title, summary, body, noindex=True)
+    nxt = (f"{ARTICLES[n + 1]['slug']}.html", ARTICLES[n + 1]["title"]) if n + 1 < len(ARTICLES) else ("../testimonials.html", "Testimonials")
+    panels = [(h, side(a["image"], "", html, base="../")) for h, html in a["parts"]]
+    review = f"Clinically reviewed by {a['reviewed_by']}" if a["reviewed_by"] else "Clinical review: pending"
+    body = head(a["title"], a["summary"], '<p class="crumb"><a href="{B}insights/index.html">← Health Insights</a> / ' + e(a["category"]) + "</p>") + pager(panels, nxt) + sec(
+        f'<p class="small">{NAME} · {a["date"].day} {a["date"]:%B %Y} · {e(review)}. General education, not a substitute for individual clinical advice. In an emergency call 999 or 112.</p>')
+    # articles stay out of search engines until a clinical reviewer is named
+    page(f"insights/{a['slug']}.html", a["title"], a["summary"], body, noindex=not a["reviewed_by"])
 
 # ---------- Contact ----------
 people = "".join(f'<a class="btn btn-wa" href="{wa(n)}">WhatsApp {e(p)} · {num}</a>' for p, num, n in CONTACTS)
