@@ -1,7 +1,9 @@
 # Replacing the photos
 
-The current photos are small pictures from the concept mockup, enlarged to 1080p with Real-ESRGAN. They are sharper
-than before, but enlarging cannot restore real detail, so close up they can look smooth or painted.
+`blood-pressure`, `wound-care`, `elderly-care`, `ng-feeding` and `art-bp` were supplied by the owner, then cropped to
+16:9 and AI-enhanced to 1920 x 1080. **Confirm you have the right to use each one**, and do not present the people as your
+staff or clients. The `ng-feeding` original was very small, so a larger one would still look better.
+The other photos are enlarged crops of the concept mockup and can look smooth or painted close up.
 To use real photos instead, supply full-size images: **landscape, at least 1920 × 1080**.
 
 Sources: your own photos (with written consent from anyone shown), licensed stock (for example Pexels or Unsplash,

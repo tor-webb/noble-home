@@ -37,8 +37,8 @@ Nothing is stored. A backend (Phase 2) would be needed for direct submission, wi
       where a review mentions a relative's health
 - [ ] Legal review of Privacy Policy and Terms, then remove the draft notices
 - [ ] Check licensing, professional practice and data-protection registration requirements
-- [ ] Replace images with original photos if available (same file names). Current ones are AI-enhanced crops of the
-      concept mockup and must not be presented as real staff or clients
+- [ ] Replace images with original photos if available (same file names). See PHOTOS.md; confirm usage rights
+      for supplied photos, and do not present anyone shown as real staff or clients
 - [ ] Confirm the WhatsApp Channel name (given as "Elite Homecare Nairobi") and add any social links
 - [ ] Update `SITE_URL` if using a custom domain
 - [ ] Test every link and the form on a real phone
