@@ -10,7 +10,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(fals
 
 // Installable app: offline support and an install button where the browser offers it
 if ("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js", document.currentScript.src))
-  .then(() => navigator.serviceWorker.ready).then(() => caches.open("noble-v9")).then(c => c.addAll([...document.querySelectorAll('link[rel=stylesheet][href*="?v="], script[src*="?v="]')].map(el => el.href || el.src))).catch(() => {});
+  .then(() => navigator.serviceWorker.ready).then(() => caches.open("noble-v10")).then(c => c.addAll([...document.querySelectorAll('link[rel=stylesheet][href*="?v="], script[src*="?v="]')].map(el => el.href || el.src))).catch(() => {});
 const install = document.querySelector(".install");
 let prompt_;
 addEventListener("beforeinstallprompt", e => {

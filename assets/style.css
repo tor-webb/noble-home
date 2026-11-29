@@ -245,16 +245,19 @@ footer a{color:#fff}footer .wrap{display:flex;flex-wrap:wrap;justify-content:spa
 .chat input{flex:1;min-width:0;font:16px Manrope,system-ui,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:30px}
 .chat form .btn{border:0;cursor:pointer;padding:9px 16px;margin:0}
 .chat-note{margin:0;padding:0 12px 8px;font-size:.7rem;color:#516074;text-align:center;flex:none}
-@media (max-width:760px){
- .chat-open{top:calc(8px + env(safe-area-inset-top));bottom:auto;right:10px;flex-direction:column;gap:0;padding:4px 9px;font-size:.62rem;border:0;border-radius:14px;box-shadow:none}
- .chat-open svg{width:20px;height:20px}
- .chat{left:8px;right:8px;width:auto;top:62px;bottom:calc(66px + env(safe-area-inset-bottom));height:auto}
-}
 @media (min-width:761px){
- /* slim tab on the right edge, so it never covers the page's own buttons */
- .chat-open{right:0;bottom:auto;top:58%;transform:translateY(-50%);flex-direction:column;gap:6px;padding:11px 5px;border-width:2px 0 2px 2px;border-radius:12px 0 0 12px;font-size:.74rem}
- .chat-open svg{width:18px;height:18px}.chat-open span{writing-mode:vertical-rl}
- .chat{right:40px;bottom:46px;height:min(520px,100dvh - 120px)}
+ /* bottom right corner, resting on the footer so it doesn't cover the page's buttons */
+ .chat-open{right:12px;bottom:3px;padding:4px 14px}
+ .chat{bottom:46px;height:min(520px,100dvh - 62px)}
+ footer .wrap{padding-right:128px}
 }
-@media (min-width:761px) and (max-width:1300px){main .wrap{width:calc(100% - 64px)}main .narrow{width:min(780px,100% - 64px)}}
-@media (max-width:380px){header .wrap{justify-content:flex-start}}
+@media (max-width:760px){
+ .chat-open{right:10px;bottom:calc(68px + env(safe-area-inset-bottom));flex-direction:column;gap:0;justify-content:center;width:56px;height:56px;padding:0;border-radius:50%;font-size:.58rem}
+ .chat-open svg{width:22px;height:22px}
+ .chat-open[aria-expanded=true]{display:none}
+ .chat{left:8px;right:8px;width:auto;top:62px;bottom:calc(66px + env(safe-area-inset-bottom));height:auto}
+ /* room to scroll the last buttons clear of the chat button */
+ main{padding-bottom:64px}
+ .pbar{padding-right:62px}
+}
+@media (max-width:380px){header .wrap{justify-content:center}}
