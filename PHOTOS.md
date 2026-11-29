@@ -1,7 +1,8 @@
 # Replacing the photos
 
-The current photos are enlarged from tiny pictures in the concept mockup, so they look soft or distorted.
-Replace them with real, full-size images: **landscape, at least 1920 × 1080**.
+The service and article pictures are currently original illustrations (`tools/illustrations.py`); the banner is
+enlarged from the concept mockup. Re-running the illustration script overwrites any photos in those slots.
+To use real photos instead, supply full-size images: **landscape, at least 1920 × 1080**.
 
 Sources: your own photos (with written consent from anyone shown), licensed stock (for example Pexels or Unsplash,
 check each licence), or an AI image generator. Never present stock or AI people as your staff or clients.
