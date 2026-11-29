@@ -85,7 +85,7 @@ SERVICES = [
   ["Your glucose meter and strips, if you have them", "Your medicine list and past readings", "Ask us whether to test before or after eating"],
   ["Fainting, fits or being unable to wake", "Confusion, sweating and shaking that does not quickly improve with sugar (give nothing by mouth to someone who cannot swallow safely)", "Deep or fast breathing, repeated vomiting or severe drowsiness"],
   [("Is a home check a diagnosis?", "No. Diagnosis and treatment decisions are made by a clinician."), ("Will you adjust insulin?", "Only your prescriber decides changes to your treatment.")]),
- ("nasogastric-tube-feeding", "Nasogastric Tube Feeding", "ng-feeding", "Patient resting in bed while receiving care",
+ ("nasogastric-tube-feeding", "Nasogastric Tube Feeding", "ng-feeding", "Caregiver holding an older person's hands",
   "Tube feeding support following assessment and a prescribed plan.",
   "Nasogastric tube feeding is provided only after assessment and verification, following a prescribed feeding plan and safety procedures, by appropriately qualified personnel.",
   ["Patients discharged with a feeding tube and a prescribed plan", "Families who need support with safe feeding at home"],

@@ -1,5 +1,5 @@
 // Network first, so updates show straight away; the saved copy is used only when offline.
-const CACHE = "noble-v5";
+const CACHE = "noble-v6";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "contact.html", "services/"])));
   self.skipWaiting();

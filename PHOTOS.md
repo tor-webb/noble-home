@@ -1,7 +1,7 @@
 # Replacing the photos
 
-The service and article pictures are currently original illustrations (`tools/illustrations.py`); the banner is
-enlarged from the concept mockup. Re-running the illustration script overwrites any photos in those slots.
+The current photos are small pictures from the concept mockup, enlarged to 1080p with Real-ESRGAN. They are sharper
+than before, but enlarging cannot restore real detail, so close up they can look smooth or painted.
 To use real photos instead, supply full-size images: **landscape, at least 1920 × 1080**.
 
 Sources: your own photos (with written consent from anyone shown), licensed stock (for example Pexels or Unsplash,
